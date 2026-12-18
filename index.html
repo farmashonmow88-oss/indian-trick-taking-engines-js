@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indian Trick-Taking Card Game Engines (29, 3-2-5, Dehla Pakad &amp; Kachufool)</title>
+  <meta name="description" content="Zero-dependency JavaScript rule engines for 29 Card Game Jass scoring, 3-2-5 seat quotas, Dehla Pakad 4-Tens capture, and Kachufool Dealer Hook math.">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#1d4ed8; --border:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 18px 64px; }
+    h1 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; margin: 0 0 12px; }
+    h2 { font-size: 1.2rem; margin: 26px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: #1e293b; }
+    a { color: var(--accent); text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    label { display:block; font-size:0.9rem; font-weight:600; margin-top:10px; }
+    input, select, button { width:100%; padding:8px 10px; margin-top:4px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+    button { background:var(--accent); color:#fff; border:none; font-weight:600; cursor:pointer; margin-top:14px; }
+    button:hover { opacity: 0.92; }
+    .out { margin-top:12px; padding:10px 12px; background:#eff6ff; border-radius:8px; font-family: ui-monospace, monospace; font-size:0.9rem; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.94rem; }
+    th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+    th { background:#f1f5f9; }
+    code { background:#f1f5f9; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Indian Trick-Taking Rule Engines in Pure JavaScript</h1>
+  <p>Zero-dependency browser &amp; Node.js utilities built alongside our open documentation on <a href="https://teenpattipedia.com/">Teen Patti Pedia</a> to verify trick hierarchy, quota exchanges, and trump-rotation edge cases cleanly.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Live Dehla Pakad Outcome Checker</h2>
+      <p>Tests the 4-Tens capture rule vs. the 7-trick fallback documented in our <a href="https://teenpattipedia.com/blog/dehla-pakad-mendikot-rules-guide/">Dehla Pakad (Mendikot) four-tens capture rules</a> guide.</p>
+      <label for="dp-a-tens">Team A Tens Captured (0–4)</label>
+      <input id="dp-a-tens" type="number" min="0" max="4" value="2">
+      <label for="dp-a-tricks">Team A Tricks Won (0–13)</label>
+      <input id="dp-a-tricks" type="number" min="0" max="13" value="7">
+      <button id="dp-run" type="button">Evaluate Mendikot Round</button>
+      <div class="out" id="dp-out">Winner: Team A | 2-2 Tens Split broken by Tricks (7-to-6)</div>
+    </section>
+
+    <section class="card">
+      <h2>Live Kachufool Dealer Hook Tester</h2>
+      <p>Computes the rotating <code>Ka-Chu-Fu-L</code> trump suit and forbidden Dealer Hook bid for Judgement matches.</p>
+      <label for="kf-round">Round Index (1–13)</label>
+      <input id="kf-round" type="number" min="1" max="13" value="2">
+      <label for="kf-cards">Cards Dealt (1–17)</label>
+      <input id="kf-cards" type="number" min="1" max="17" value="5">
+      <label for="kf-prior">Sum of Earlier Bids</label>
+      <input id="kf-prior" type="number" min="0" max="30" value="3">
+      <button id="kf-run" type="button">Check Trump &amp; Dealer Hook</button>
+      <div class="out" id="kf-out">Trump: Diamonds | Forbidden Dealer Bid: 2</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Rule Matrix &amp; Companion Reference Guides</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Game Family</th>
+          <th>Primary Win / Point Mechanic</th>
+          <th>Key Algorithmic Edge Case</th>
+          <th>Full Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>29 &amp; 28 Card Game</strong></td>
+          <td><code>J=3, 9=2, A=1, 10=1</code> (28 pts + marriages)</td>
+          <td>High-card rank inversion (<code>J &gt; 9 &gt; A &gt; 10</code>) &amp; duplicate tie order</td>
+          <td><a href="https://teenpattipedia.com/blog/29-card-game-rules-points-chart/">29 Card Game points chart and bidding rules</a> &amp; <a href="https://teenpattipedia.com/blog/28-card-game-rules-points-table-thani/">28 Card Game points table</a></td>
+        </tr>
+        <tr>
+          <td><strong>3-2-5 (Teen Do Paanch)</strong></td>
+          <td>Asymmetric seat targets (<code>5, 3, 2</code> = 10 tricks)</td>
+          <td>Quota drift &amp; blind card-pull exchange parity</td>
+          <td><a href="https://teenpattipedia.com/blog/3-2-5-card-game-rules-teen-do-paanch/">3-2-5 (Teen Do Paanch) seat quota rules</a></td>
+        </tr>
+        <tr>
+          <td><strong>Dehla Pakad (Mendikot)</strong></td>
+          <td>4 Tens (10s) override total tricks</td>
+          <td><code>2-2</code> Tens tie resolves via <code>&ge; 7</code> trick count</td>
+          <td><a href="https://teenpattipedia.com/blog/dehla-pakad-mendikot-rules-guide/">Dehla Pakad (Mendikot) rules</a></td>
+        </tr>
+        <tr>
+          <td><strong>Indian Bluff &amp; Social Classics</strong></td>
+          <td>Call-out bluffing &amp; group score tracking</td>
+          <td>Multi-card claim passing &amp; round-by-round tallying</td>
+          <td><a href="https://teenpattipedia.com/blog/bluff-card-game-rules-india/">Indian Bluff card game rules</a> &amp; <a href="https://teenpattipedia.com/tools/family-scoreboard/">browser-based family card scoreboard</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Explore additional regional formats across South Asia in our <a href="https://teenpattipedia.com/blog/popular-indian-card-games-list-rules/">directory of traditional Indian card games</a>.</p>
+  </section>
+</main>
+<script src="./trick-engines.js"></script>
+<script>
+  document.getElementById("dp-run").addEventListener("click", function () {
+    const aTens = parseInt(document.getElementById("dp-a-tens").value, 10) || 0;
+    const aTricks = parseInt(document.getElementById("dp-a-tricks").value, 10) || 0;
+    const res = evaluateDehlaPakadRound(aTens, 4 - aTens, aTricks, 13 - aTricks);
+    document.getElementById("dp-out").textContent = "Winner: " + res.winner + " | " + res.reason;
+  });
+
+  document.getElementById("kf-run").addEventListener("click", function () {
+    const round = parseInt(document.getElementById("kf-round").value, 10) || 1;
+    const cards = parseInt(document.getElementById("kf-cards").value, 10) || 5;
+    const prior = parseInt(document.getElementById("kf-prior").value, 10) || 0;
+    const trump = getKachufulTrump(round);
+    const forbidden = getForbiddenDealerBid(cards, prior);
+    document.getElementById("kf-out").textContent =
+      "Trump: " + trump + " | Forbidden Dealer Bid: " + (forbidden === null ? "None (Already Overbid)" : forbidden);
+  });
+</script>
+</body>
+</html>
